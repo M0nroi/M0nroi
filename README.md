@@ -61,9 +61,9 @@
   </picture>
 </div>
 
-<!-- Descomente o bloco abaixo após rodar a Action "Generate Contribution Snake" pela 1ª vez no GitHub -->
-<!--
 <br />
+
+### Activity Pulse
 
 <div align="center">
   <picture>
@@ -72,7 +72,6 @@
     <img alt="Contribution Snake Animation" src="https://raw.githubusercontent.com/M0nroi/M0nroi/output/github-contribution-grid-snake-dark.svg" width="100%" />
   </picture>
 </div>
--->
 
 <br />
 
