@@ -34,15 +34,15 @@
   <g transform="translate(510, 60)">
     <rect width="174" height="58" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
     <text x="14" y="22" class="mono" font-size="10" fill="#64748b" letter-spacing="1">PUBLIC REPOS</text>
-    <text x="14" y="47" class="sans" font-size="22" font-weight="800" fill="#0f172a">1</text>
+    <text x="14" y="47" class="sans" font-size="22" font-weight="800" fill="#0f172a">2</text>
 
     <rect x="190" width="174" height="58" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
     <text x="204" y="22" class="mono" font-size="10" fill="#64748b" letter-spacing="1">CODEBASE INDEXED</text>
-    <text x="204" y="47" class="sans" font-size="22" font-weight="800" fill="#0284c7">1.064 KB</text>
+    <text x="204" y="47" class="sans" font-size="22" font-weight="800" fill="#0284c7">1.090 KB</text>
 
     <rect y="70" width="174" height="58" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
     <text x="14" y="92" class="mono" font-size="10" fill="#64748b" letter-spacing="1">LAST PUSH</text>
-    <text x="14" y="117" class="mono" font-size="16" font-weight="700" fill="#d97706">2026-12-13</text>
+    <text x="14" y="117" class="mono" font-size="16" font-weight="700" fill="#d97706">2026-12-16</text>
 
     <rect x="190" y="70" width="174" height="58" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
     <text x="204" y="92" class="mono" font-size="10" fill="#64748b" letter-spacing="1">STARS / FOLLOWERS</text>
@@ -53,11 +53,11 @@
   <text x="510" y="212" class="mono" font-size="10.5" fill="#64748b" letter-spacing="1">LANGUAGE BREAKDOWN (API VERIFIED)</text>
   <g transform="translate(510, 222)">
     <rect width="356" height="10" rx="5" fill="#e2e8f0"/>
-    <g clip-path="url(#bar-clip-light)"><rect x="0.0" y="0" width="171.2" height="10" fill="#3178c6"/><rect x="171.2" y="0" width="154.1" height="10" fill="#3572a5"/><rect x="325.4" y="0" width="29.2" height="10" fill="#e34c26"/><rect x="354.6" y="0" width="4.0" height="10" fill="#f1e05a"/><rect x="358.6" y="0" width="0.0" height="10" fill="#563d7c"/></g>
+    <g clip-path="url(#bar-clip-light)"><rect x="0.0" y="0" width="167.3" height="10" fill="#3178c6"/><rect x="167.3" y="0" width="158.8" height="10" fill="#3572a5"/><rect x="326.1" y="0" width="28.5" height="10" fill="#e34c26"/><rect x="354.6" y="0" width="4.0" height="10" fill="#f1e05a"/><rect x="358.6" y="0" width="0.0" height="10" fill="#563d7c"/></g>
   </g>
   <g transform="translate(510, 244)">
-    <g transform="translate(0, 0)"><circle cx="5" cy="5" r="4.5" fill="#3178c6"/><text x="16" y="9" class="mono" font-size="11.5" fill="#334155">TypeScript</text><text x="170" y="9" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="#0f172a">48.1%</text></g><g transform="translate(186, 0)"><circle cx="5" cy="5" r="4.5" fill="#3572a5"/><text x="16" y="9" class="mono" font-size="11.5" fill="#334155">Python</text><text x="170" y="9" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="#0f172a">43.3%</text></g><g transform="translate(0, 22)"><circle cx="5" cy="5" r="4.5" fill="#e34c26"/><text x="16" y="9" class="mono" font-size="11.5" fill="#334155">HTML</text><text x="170" y="9" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="#0f172a">8.2%</text></g><g transform="translate(186, 22)"><circle cx="5" cy="5" r="4.5" fill="#f1e05a"/><text x="16" y="9" class="mono" font-size="11.5" fill="#334155">JavaScript</text><text x="170" y="9" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="#0f172a">0.2%</text></g>
+    <g transform="translate(0, 0)"><circle cx="5" cy="5" r="4.5" fill="#3178c6"/><text x="16" y="9" class="mono" font-size="11.5" fill="#334155">TypeScript</text><text x="170" y="9" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="#0f172a">47.0%</text></g><g transform="translate(186, 0)"><circle cx="5" cy="5" r="4.5" fill="#3572a5"/><text x="16" y="9" class="mono" font-size="11.5" fill="#334155">Python</text><text x="170" y="9" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="#0f172a">44.6%</text></g><g transform="translate(0, 22)"><circle cx="5" cy="5" r="4.5" fill="#e34c26"/><text x="16" y="9" class="mono" font-size="11.5" fill="#334155">HTML</text><text x="170" y="9" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="#0f172a">8.0%</text></g><g transform="translate(186, 22)"><circle cx="5" cy="5" r="4.5" fill="#f1e05a"/><text x="16" y="9" class="mono" font-size="11.5" fill="#334155">JavaScript</text><text x="170" y="9" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="#0f172a">0.2%</text></g>
   </g>
 
-  <text x="874" y="303" text-anchor="end" class="mono" font-size="9" fill="#64748b">LIVE SYNC · 2026-12-16 18:40 UTC</text>
+  <text x="874" y="303" text-anchor="end" class="mono" font-size="9" fill="#64748b">LIVE SYNC · 2026-12-16 19:00 UTC</text>
 </svg>
