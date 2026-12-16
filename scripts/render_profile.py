@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Generate animated, GitHub-safe SVG profile assets from profile.config.json + live GitHub API.
+"""Generate clean, corporate-grade SVG profile assets from profile.config.json + live GitHub API.
 
-Zero external dependencies (Python 3 stdlib only). Safe for GitHub's SVG sanitizer:
-uses pure SVG geometry, gradients, and CSS @keyframes (no <script> tags, no external fonts).
+Zero external dependencies (Python 3 stdlib only). 100% GitHub SVG-sanitizer compliant.
 """
 from __future__ import annotations
 
@@ -19,60 +18,57 @@ ROOT = Path(__file__).resolve().parent.parent
 CONFIG_PATH = ROOT / "profile.config.json"
 ASSETS_DIR = ROOT / "assets"
 
+# Restrained, corporate-harmonized language tones
 LANG_COLORS = {
-    "TypeScript": "#3178c6",
-    "Python": "#3572a5",
-    "JavaScript": "#f1e05a",
-    "C++": "#f34b7d",
-    "C#": "#178600",
-    "Rust": "#dea584",
-    "HTML": "#e34c26",
-    "CSS": "#563d7c",
-    "Dockerfile": "#384d54",
-    "Java": "#b07219",
-    "Shell": "#89e051",
-    "Go": "#00add8",
+    "TypeScript": "#2563eb",
+    "Python": "#0ea5e9",
+    "JavaScript": "#64748b",
+    "C++": "#475569",
+    "C#": "#334155",
+    "Rust": "#94a3b8",
+    "HTML": "#475569",
+    "CSS": "#64748b",
+    "Dockerfile": "#1e40af",
+    "Java": "#3b82f6",
+    "Shell": "#0f766e",
+    "Go": "#0284c7",
 }
 
 THEMES = {
     "dark": {
-        "bg0": "#060b16",
-        "bg1": "#0c1528",
-        "card": "#0b1324",
-        "card2": "#101b33",
-        "border": "#1e3256",
-        "border_hi": "#2d4b7c",
-        "grid": "#162642",
-        "text": "#f1f5f9",
-        "text_soft": "#cbd5e1",
-        "muted": "#7e95b5",
-        "cyan": "#38bdf8",
-        "cyan_dim": "#0c2d48",
-        "violet": "#a78bfa",
-        "amber": "#f59e0b",
-        "emerald": "#34d399",
-        "chip_bg": "#11203b",
-        "chip_border": "#223a63",
-        "bar_bg": "#15233d",
+        "bg": "#0b1018",
+        "surface": "#0f1622",
+        "surface2": "#141d2c",
+        "border": "#1f2b3d",
+        "border_subtle": "#182232",
+        "grid": "#182334",
+        "text": "#f8fafc",
+        "text_secondary": "#cbd5e1",
+        "muted": "#8395ad",
+        "accent": "#3b82f6",
+        "accent_soft": "#13233d",
+        "accent_border": "#254980",
+        "status": "#10b981",
+        "tag_bg": "#141e2e",
+        "tag_border": "#243247",
+        "bar_bg": "#182334",
     },
     "light": {
-        "bg0": "#f8fafc",
-        "bg1": "#eef4fb",
-        "card": "#ffffff",
-        "card2": "#f1f5f9",
-        "border": "#cbd5e1",
-        "border_hi": "#94a3b8",
-        "grid": "#dce6f2",
+        "bg": "#ffffff",
+        "surface": "#ffffff",
+        "surface2": "#f8fafc",
+        "border": "#dbe2ec",
+        "border_subtle": "#e7edf5",
+        "grid": "#e9eff6",
         "text": "#0f172a",
-        "text_soft": "#334155",
+        "text_secondary": "#334155",
         "muted": "#64748b",
-        "cyan": "#0284c7",
-        "cyan_dim": "#e0f2fe",
-        "violet": "#7c3aed",
-        "amber": "#d97706",
-        "emerald": "#059669",
-        "chip_bg": "#f1f5f9",
-        "chip_border": "#cbd5e1",
+        "accent": "#1d4ed8",
+        "accent_soft": "#eff6ff",
+        "accent_border": "#bfdbfe",
+        "status": "#059669",
+        "tag_bg": "#f1f5f9",
+        "tag_border": "#d7e0ec",
         "bar_bg": "#e2e8f0",
     },
 }
@@ -103,7 +99,6 @@ def wrap_lines(text: str, max_chars: int, max_lines: int = 3) -> list[str]:
             if len(lines) == max_lines - 1:
                 break
     if cur and len(lines) < max_lines:
-        # Append remaining words if we exited early
         consumed = sum(len(l.split()) for l in lines)
         rem = " ".join(words[consumed:])
         lines.append(truncate(rem, max_chars))
@@ -112,7 +107,7 @@ def wrap_lines(text: str, max_chars: int, max_lines: int = 3) -> list[str]:
 
 def gh_get(url: str) -> dict | list:
     headers = {
-        "User-Agent": "M0nroi-Profile-Generator/1.0",
+        "User-Agent": "M0nroi-Corporate-Profile/2.0",
         "Accept": "application/vnd.github+json",
     }
     token = os.getenv("GITHUB_TOKEN") or os.getenv("GH_TOKEN")
@@ -147,7 +142,7 @@ def fetch_github_metrics(username: str) -> dict:
         lang_bytes: dict[str, int] = {}
         repo_langs: dict[str, dict[str, int]] = {}
 
-        for r in own_repos[:15]:
+        for r in own_repos[:20]:
             full_name = r.get("full_name", "")
             lang_url = r.get("languages_url")
             if not lang_url:
@@ -168,9 +163,9 @@ def fetch_github_metrics(username: str) -> dict:
                 "name": name,
                 "bytes": size,
                 "pct": round((size / total_bytes) * 100, 1),
-                "color": LANG_COLORS.get(name, "#38bdf8"),
+                "color": LANG_COLORS.get(name, "#3b82f6"),
             }
-            for name, size in sorted_langs[:5]
+            for name, size in sorted_langs[:4]
         ]
 
         last_push = "N/A"
@@ -199,246 +194,181 @@ def fetch_github_metrics(username: str) -> dict:
 
 def render_hero(cfg: dict, metrics: dict, mode: str) -> str:
     t = THEMES[mode]
-    name = esc(cfg["display_name"].upper())
-    handle = esc(cfg["handle"])
+    name = esc(cfg["display_name"])
+    eyebrow = esc(cfg["eyebrow"])
     headline = esc(cfg["headline"])
     tagline = esc(cfg["tagline"])
-    status = esc(cfg["status"])
+    avail = esc(cfg["availability"])
+    loc = esc(cfg["location"])
 
-    # Perspective telemetry grid lines
-    v_lines = []
-    for i in range(13):
-        x_top = 120 + i * 55
-        x_bot = -110 + i * 93
-        v_lines.append(f'<line x1="{x_top}" y1="168" x2="{x_bot}" y2="280" stroke="{t["grid"]}" stroke-width="1" opacity="0.55"/>')
-    h_lines = []
-    for y in [186, 206, 230, 256]:
-        h_lines.append(f'<line x1="0" y1="{y}" x2="900" y2="{y}" stroke="{t["grid"]}" stroke-width="1" opacity="0.45"/>')
+    # Subtle architectural blueprint grid on far right (restrained, corporate)
+    grid_lines = []
+    for x in range(690, 895, 28):
+        grid_lines.append(f'<line x1="{x}" y1="16" x2="{x}" y2="200" stroke="{t["grid"]}" stroke-width="1"/>')
+    for y in range(24, 200, 28):
+        grid_lines.append(f'<line x1="680" y1="{y}" x2="890" y2="{y}" stroke="{t["grid"]}" stroke-width="1"/>')
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="280" viewBox="0 0 900 280" role="img" aria-label="{name} — GitHub Profile Banner">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="216" viewBox="0 0 900 216" role="img" aria-label="{name} — Executive Engineering Profile">
   <defs>
-    <linearGradient id="bg-{mode}" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="{t["bg0"]}"/>
-      <stop offset="55%" stop-color="{t["bg1"]}"/>
-      <stop offset="100%" stop-color="{t["bg0"]}"/>
+    <linearGradient id="hero-bg-{mode}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="{t["surface"]}"/>
+      <stop offset="100%" stop-color="{t["surface2"]}"/>
     </linearGradient>
-    <radialGradient id="glow1-{mode}" cx="82%" cy="22%" r="48%">
-      <stop offset="0%" stop-color="{t["cyan"]}" stop-opacity="{0.22 if mode == 'dark' else 0.14}"/>
-      <stop offset="100%" stop-color="{t["cyan"]}" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glow2-{mode}" cx="15%" cy="85%" r="45%">
-      <stop offset="0%" stop-color="{t["violet"]}" stop-opacity="{0.18 if mode == 'dark' else 0.10}"/>
-      <stop offset="100%" stop-color="{t["violet"]}" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="accent-line-{mode}" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="{t["cyan"]}"/>
-      <stop offset="50%" stop-color="{t["violet"]}"/>
-      <stop offset="100%" stop-color="{t["amber"]}"/>
+    <linearGradient id="fade-grid-{mode}" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="{t["surface"]}" stop-opacity="1"/>
+      <stop offset="100%" stop-color="{t["surface"]}" stop-opacity="0"/>
     </linearGradient>
-    <clipPath id="clip-hero-{mode}">
-      <rect x="0.5" y="0.5" width="899" height="279" rx="16"/>
+    <clipPath id="hero-clip-{mode}">
+      <rect x="0.5" y="0.5" width="899" height="215" rx="10"/>
     </clipPath>
   </defs>
   <style>
-    .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }}
     .sans {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }}
-    @keyframes pulseDot {{ 0%, 100% {{ opacity: 1; transform: scale(1); }} 50% {{ opacity: 0.35; transform: scale(0.8); }} }}
-    @keyframes sweep {{ 0% {{ transform: translateX(-240px); }} 100% {{ transform: translateX(960px); }} }}
-    @keyframes dashFlow {{ 0% {{ stroke-dashoffset: 0; }} 100% {{ stroke-dashoffset: -120; }} }}
-    @keyframes blink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
-    @keyframes orbit {{ 0% {{ transform: rotate(0deg); }} 100% {{ transform: rotate(360deg); }} }}
-    .dot-pulse {{ transform-box: fill-box; transform-origin: center; animation: pulseDot 2.2s ease-in-out infinite; }}
-    .scan-beam {{ animation: sweep 5.5s linear infinite; }}
-    .signal-wave {{ stroke-dasharray: 12 8; animation: dashFlow 4s linear infinite; }}
-    .cursor {{ animation: blink 1.1s steps(1) infinite; }}
-    .radar-ring {{ transform-box: fill-box; transform-origin: center; animation: orbit 18s linear infinite; }}
+    .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }}
   </style>
 
-  <g clip-path="url(#clip-hero-{mode})">
-    <rect width="900" height="280" fill="url(#bg-{mode})"/>
-    <rect width="900" height="280" fill="url(#glow1-{mode})"/>
-    <rect width="900" height="280" fill="url(#glow2-{mode})"/>
+  <g clip-path="url(#hero-clip-{mode})">
+    <rect width="900" height="216" fill="url(#hero-bg-{mode})"/>
 
-    <!-- Perspective ground grid -->
-    <g>{"".join(v_lines)}{"".join(h_lines)}</g>
+    <!-- Subtle architectural grid watermark on right -->
+    <g opacity="{0.65 if mode == 'dark' else 0.75}">{"".join(grid_lines)}</g>
+    <rect x="680" y="0" width="90" height="216" fill="url(#fade-grid-{mode})"/>
 
-    <!-- Subtle animated scan sweep -->
-    <rect class="scan-beam" x="0" y="0" width="160" height="280" fill="{t["cyan"]}" opacity="{0.035 if mode == 'dark' else 0.045}"/>
-
-    <!-- Top accent bar -->
-    <rect x="0" y="0" width="900" height="3" fill="url(#accent-line-{mode})"/>
-
-    <!-- Right-side geometric orbital telemetry emblem -->
-    <g transform="translate(765, 132)" opacity="{0.88 if mode == 'dark' else 0.78}">
-      <circle r="76" fill="none" stroke="{t["border_hi"]}" stroke-width="1" stroke-dasharray="4 6"/>
-      <circle class="radar-ring" r="58" fill="none" stroke="{t["cyan"]}" stroke-width="1.6" stroke-dasharray="36 18 8 18" opacity="0.85"/>
-      <circle r="38" fill="none" stroke="{t["violet"]}" stroke-width="1.2" stroke-dasharray="14 10" opacity="0.7"/>
-      <line x1="-88" y1="0" x2="88" y2="0" stroke="{t["border"]}" stroke-width="1"/>
-      <line x1="0" y1="-88" x2="0" y2="88" stroke="{t["border"]}" stroke-width="1"/>
-      <polygon points="0,-20 17,10 -17,10" fill="none" stroke="{t["amber"]}" stroke-width="1.8"/>
-      <circle r="4.5" fill="{t["cyan"]}"/>
-      <text x="0" y="96" text-anchor="middle" class="mono" font-size="10" fill="{t["muted"]}" letter-spacing="2">SYS // {esc(metrics["member_since"])}</text>
+    <!-- Minimal geometric monogram emblem (right side) -->
+    <g transform="translate(796, 86)">
+      <rect x="-34" y="-34" width="68" height="68" rx="10" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1.2"/>
+      <rect x="-26" y="-26" width="52" height="52" rx="6" fill="none" stroke="{t["accent"]}" stroke-width="1" stroke-opacity="0.45"/>
+      <text x="0" y="7" text-anchor="middle" class="sans" font-size="22" font-weight="700" fill="{t["text"]}" letter-spacing="1.5">GM</text>
+      <text x="0" y="54" text-anchor="middle" class="mono" font-size="9.5" fill="{t["muted"]}" letter-spacing="1.6">{esc(cfg["handle"])}</text>
     </g>
 
-    <!-- Status pill -->
-    <g transform="translate(42, 34)">
-      <rect width="346" height="26" rx="13" fill="{t["chip_bg"]}" stroke="{t["chip_border"]}" stroke-width="1"/>
-      <circle class="dot-pulse" cx="16" cy="13" r="4.2" fill="{t["emerald"]}"/>
-      <text x="30" y="17" class="mono" font-size="10.5" font-weight="600" fill="{t["text_soft"]}" letter-spacing="1.2">{status}</text>
-    </g>
+    <!-- Left corporate accent stripe -->
+    <rect x="0" y="0" width="4" height="216" fill="{t["accent"]}"/>
 
-    <!-- Handle chip top right-center -->
-    <g transform="translate(402, 34)">
-      <rect width="92" height="26" rx="13" fill="{t["cyan_dim"]}" stroke="{t["cyan"]}" stroke-width="1" stroke-opacity="0.5"/>
-      <text x="46" y="17" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="{t["cyan"]}">{handle}</text>
-    </g>
+    <!-- Top eyebrow & location -->
+    <text x="38" y="38" class="mono" font-size="10.5" font-weight="600" fill="{t["accent"]}" letter-spacing="1.6">{eyebrow}</text>
+    <text x="656" y="38" text-anchor="end" class="mono" font-size="10.5" fill="{t["muted"]}">{loc} · Since {esc(metrics["member_since"])}</text>
 
-    <!-- Main Identity Typography -->
-    <text x="42" y="114" class="sans" font-size="40" font-weight="900" fill="{t["text"]}" letter-spacing="1.6">{name}</text>
-    <rect x="42" y="128" width="110" height="3.5" rx="2" fill="url(#accent-line-{mode})"/>
+    <!-- Primary Name & Title -->
+    <text x="38" y="88" class="sans" font-size="36" font-weight="800" fill="{t["text"]}" letter-spacing="-0.4">{name}</text>
+    <text x="38" y="118" class="sans" font-size="15.5" font-weight="600" fill="{t["text_secondary"]}">{headline}</text>
+    <text x="38" y="144" class="sans" font-size="13" fill="{t["muted"]}">{tagline}</text>
 
-    <text x="42" y="158" class="sans" font-size="16" font-weight="600" fill="{t["cyan"]}">{headline}</text>
-    <text x="42" y="184" class="sans" font-size="13.5" fill="{t["text_soft"]}">{tagline}</text>
+    <!-- Hairline divider -->
+    <line x1="38" y1="168" x2="862" y2="168" stroke="{t["border_subtle"]}" stroke-width="1"/>
 
-    <!-- Animated signal wave divider -->
-    <path class="signal-wave" d="M 42 214 L 220 214 L 234 202 L 246 226 L 260 208 L 272 214 L 635 214" fill="none" stroke="{t["cyan"]}" stroke-width="1.5" opacity="0.65"/>
-
-    <!-- Terminal prompt footer line -->
-    <text x="42" y="248" class="mono" font-size="12.5" fill="{t["muted"]}">
-      <tspan fill="{t["emerald"]}">monroi@dev</tspan><tspan fill="{t["muted"]}">:</tspan><tspan fill="{t["cyan"]}">~</tspan><tspan fill="{t["muted"]}">$ </tspan><tspan fill="{t["text_soft"]}">./launch --systems realtime --render webgl2 --automation proto</tspan>
-    </text>
-    <rect class="cursor" x="572" y="236" width="8" height="14" rx="1" fill="{t["amber"]}"/>
+    <!-- Bottom bar: Availability + direct metadata -->
+    <circle cx="44" cy="191" r="4" fill="{t["status"]}"/>
+    <text x="56" y="195" class="sans" font-size="11.5" font-weight="500" fill="{t["text_secondary"]}">{avail}</text>
+    <text x="862" y="195" text-anchor="end" class="mono" font-size="11" fill="{t["muted"]}">linkedin.com/in/gabriel-lima-monroi-7344a393</text>
   </g>
 
-  <rect x="0.5" y="0.5" width="899" height="279" rx="16" fill="none" stroke="{t["border"]}" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="899" height="215" rx="10" fill="none" stroke="{t["border"]}" stroke-width="1"/>
 </svg>
 '''
 
 
 def render_telemetry(cfg: dict, metrics: dict, mode: str) -> str:
     t = THEMES[mode]
-    career = cfg["career"]
+    summary = cfg["executive_summary"][:4]
     langs = metrics["languages"] or [
-        {"name": "TypeScript", "pct": 48.2, "color": "#3178c6"},
-        {"name": "Python", "pct": 43.3, "color": "#3572a5"},
-        {"name": "HTML", "pct": 8.2, "color": "#e34c26"},
+        {"name": "TypeScript", "pct": 47.0, "color": "#2563eb"},
+        {"name": "Python", "pct": 44.6, "color": "#0ea5e9"},
+        {"name": "HTML", "pct": 8.0, "color": "#475569"},
     ]
 
-    # Stacked language bar (width 356px)
-    bar_w = 356.0
+    # Executive profile rows (left panel)
+    summary_rows = []
+    for i, row in enumerate(summary):
+        y = 74 + i * 44
+        div = (
+            f'<line x1="28" y1="{y + 24}" x2="438" y2="{y + 24}" stroke="{t["border_subtle"]}" stroke-width="1"/>'
+            if i < len(summary) - 1
+            else ""
+        )
+        summary_rows.append(
+            f'<text x="28" y="{y}" class="mono" font-size="9.5" font-weight="600" fill="{t["muted"]}" letter-spacing="1.2">{esc(row["label"])}</text>'
+            f'<text x="28" y="{y + 17}" class="sans" font-size="13" font-weight="600" fill="{t["text"]}">{esc(row["value"])}</text>'
+            f"{div}"
+        )
+
+    # Stacked language distribution bar (364px wide)
+    bar_w = 364.0
     bar_rects = []
     cx = 0.0
     for idx, lg in enumerate(langs):
         seg_w = max(4.0, (lg["pct"] / 100.0) * bar_w)
         if idx == len(langs) - 1:
             seg_w = max(0.0, bar_w - cx)
-        bar_rects.append(
-            f'<rect x="{cx:.1f}" y="0" width="{seg_w:.1f}" height="10" fill="{lg["color"]}"/>'
-        )
+        bar_rects.append(f'<rect x="{cx:.1f}" y="0" width="{seg_w:.1f}" height="8" fill="{lg["color"]}"/>')
         cx += seg_w
 
-    # Language legend (2 columns, up to 4 items)
     legend_svg = []
     for i, lg in enumerate(langs[:4]):
         col = i % 2
         row = i // 2
-        lx = col * 186
-        ly = row * 22
+        lx = col * 190
+        ly = row * 21
         legend_svg.append(
             f'<g transform="translate({lx}, {ly})">'
-            f'<circle cx="5" cy="5" r="4.5" fill="{lg["color"]}"/>'
-            f'<text x="16" y="9" class="mono" font-size="11.5" fill="{t["text_soft"]}">{esc(lg["name"])}</text>'
-            f'<text x="170" y="9" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="{t["text"]}">{lg["pct"]}%</text>'
+            f'<rect x="0" y="2" width="8" height="8" rx="2" fill="{lg["color"]}"/>'
+            f'<text x="15" y="10" class="sans" font-size="11.5" fill="{t["text_secondary"]}">{esc(lg["name"])}</text>'
+            f'<text x="174" y="10" text-anchor="end" class="mono" font-size="11.5" font-weight="600" fill="{t["text"]}">{lg["pct"]}%</text>'
             f"</g>"
         )
 
-    code_kb = f'{metrics["total_kb"]:,} KB'.replace(",", ".") if metrics["total_kb"] else "1.060 KB"
-    sync_label = f'LIVE SYNC · {metrics["synced_at"]}' if metrics["live"] else f'SNAPSHOT · {metrics["synced_at"]}'
+    code_kb = f'{metrics["total_kb"]:,} KB'.replace(",", ".") if metrics["total_kb"] else "1.090 KB"
+    sync_label = f'GitHub API · {metrics["synced_at"]}' if metrics["live"] else f'Snapshot · {metrics["synced_at"]}'
 
-    lines = [
-        ("name", cfg["display_name"], t["text"]),
-        ("handle", cfg["handle"], t["cyan"]),
-        ("location", cfg["location"], t["text_soft"]),
-        ("focus", truncate(career["focus"], 44), t["amber"]),
-        ("languages", career["languages_spoken"], t["emerald"]),
-        ("linkedin", "in/gabriel-lima-monroi-7344a393", t["violet"]),
-        ("spaces", "hf.co/spaces/monroi/flight-monitor", t["cyan"]),
-    ]
-    json_rows = []
-    for idx, (k, v, col) in enumerate(lines):
-        y = 92 + idx * 26
-        comma = "," if idx < len(lines) - 1 else ""
-        json_rows.append(
-            f'<text x="38" y="{y}" class="mono" font-size="12">'
-            f'<tspan fill="{t["muted"]}">"{esc(k)}"</tspan>'
-            f'<tspan fill="{t["muted"]}">: </tspan>'
-            f'<tspan fill="{col}">"{esc(v)}"</tspan>'
-            f'<tspan fill="{t["muted"]}">{comma}</tspan>'
-            f"</text>"
-        )
-
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="316" viewBox="0 0 900 316" role="img" aria-label="Identity Console and Live GitHub Telemetry">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="252" viewBox="0 0 900 252" role="img" aria-label="Executive Overview and Verified GitHub Metrics">
   <defs>
-    <clipPath id="bar-clip-{mode}">
-      <rect x="0" y="0" width="356" height="10" rx="5"/>
+    <clipPath id="corp-bar-{mode}">
+      <rect x="0" y="0" width="364" height="8" rx="4"/>
     </clipPath>
   </defs>
   <style>
-    .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }}
     .sans {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }}
+    .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }}
   </style>
 
-  <!-- Left Card: Identity Terminal -->
-  <rect x="0.5" y="0.5" width="468" height="315" rx="14" fill="{t["card"]}" stroke="{t["border"]}" stroke-width="1"/>
-  <rect x="0.5" y="0.5" width="468" height="36" rx="14" fill="{t["card2"]}" stroke="{t["border"]}" stroke-width="1"/>
-  <rect x="1" y="24" width="467" height="13" fill="{t["card2"]}"/>
-  <line x1="1" y1="36.5" x2="468" y2="36.5" stroke="{t["border"]}" stroke-width="1"/>
+  <!-- Left Card: Executive Profile -->
+  <rect x="0.5" y="0.5" width="466" height="251" rx="10" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1"/>
+  <text x="28" y="34" class="mono" font-size="10.5" font-weight="700" fill="{t["accent"]}" letter-spacing="1.4">EXECUTIVE PROFILE</text>
+  <line x1="28" y1="47" x2="438" y2="47" stroke="{t["border_subtle"]}" stroke-width="1"/>
+  {"".join(summary_rows)}
 
-  <circle cx="20" cy="18.5" r="5" fill="#ef4444"/>
-  <circle cx="37" cy="18.5" r="5" fill="#f59e0b"/>
-  <circle cx="54" cy="18.5" r="5" fill="#22c55e"/>
-  <text x="74" y="22.5" class="mono" font-size="11.5" fill="{t["muted"]}">monroi@github — identity.json</text>
+  <!-- Right Card: Verified Engineering Metrics -->
+  <rect x="482.5" y="0.5" width="417" height="251" rx="10" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1"/>
+  <text x="510" y="34" class="mono" font-size="10.5" font-weight="700" fill="{t["accent"]}" letter-spacing="1.4">VERIFIED GITHUB METRICS</text>
+  <text x="874" y="34" text-anchor="end" class="mono" font-size="9.5" fill="{t["muted"]}">AUTO-UPDATED</text>
+  <line x1="510" y1="47" x2="874" y2="47" stroke="{t["border_subtle"]}" stroke-width="1"/>
 
-  <text x="24" y="66" class="mono" font-size="12" fill="{t["muted"]}">{{</text>
-  {"".join(json_rows)}
-  <text x="24" y="284" class="mono" font-size="12" fill="{t["muted"]}">}}</text>
+  <!-- Clean 3-column KPI strip -->
+  <g transform="translate(510, 64)">
+    <rect width="114" height="58" rx="6" fill="{t["surface2"]}" stroke="{t["border_subtle"]}" stroke-width="1"/>
+    <text x="12" y="21" class="mono" font-size="9" fill="{t["muted"]}" letter-spacing="0.8">PUBLIC REPOS</text>
+    <text x="12" y="45" class="sans" font-size="20" font-weight="700" fill="{t["text"]}">{metrics["public_repos"]}</text>
 
-  <!-- Right Card: Live GitHub Telemetry -->
-  <rect x="484.5" y="0.5" width="415" height="315" rx="14" fill="{t["card"]}" stroke="{t["border"]}" stroke-width="1"/>
-  <text x="510" y="34" class="mono" font-size="11.5" font-weight="700" fill="{t["cyan"]}" letter-spacing="1.4">GITHUB TELEMETRY</text>
-  <text x="874" y="34" text-anchor="end" class="mono" font-size="10" fill="{t["emerald"]}">● AUTO-SYNC</text>
-  <line x1="510" y1="46" x2="874" y2="46" stroke="{t["border"]}" stroke-width="1"/>
+    <rect x="125" width="114" height="58" rx="6" fill="{t["surface2"]}" stroke="{t["border_subtle"]}" stroke-width="1"/>
+    <text x="137" y="21" class="mono" font-size="9" fill="{t["muted"]}" letter-spacing="0.8">INDEXED CODE</text>
+    <text x="137" y="45" class="sans" font-size="17" font-weight="700" fill="{t["accent"]}">{esc(code_kb)}</text>
 
-  <!-- 4 Metric Tiles (2x2) -->
-  <g transform="translate(510, 60)">
-    <rect width="174" height="58" rx="10" fill="{t["card2"]}" stroke="{t["border"]}" stroke-width="1"/>
-    <text x="14" y="22" class="mono" font-size="10" fill="{t["muted"]}" letter-spacing="1">PUBLIC REPOS</text>
-    <text x="14" y="47" class="sans" font-size="22" font-weight="800" fill="{t["text"]}">{metrics["public_repos"]}</text>
-
-    <rect x="190" width="174" height="58" rx="10" fill="{t["card2"]}" stroke="{t["border"]}" stroke-width="1"/>
-    <text x="204" y="22" class="mono" font-size="10" fill="{t["muted"]}" letter-spacing="1">CODEBASE INDEXED</text>
-    <text x="204" y="47" class="sans" font-size="22" font-weight="800" fill="{t["cyan"]}">{esc(code_kb)}</text>
-
-    <rect y="70" width="174" height="58" rx="10" fill="{t["card2"]}" stroke="{t["border"]}" stroke-width="1"/>
-    <text x="14" y="92" class="mono" font-size="10" fill="{t["muted"]}" letter-spacing="1">LAST PUSH</text>
-    <text x="14" y="117" class="mono" font-size="16" font-weight="700" fill="{t["amber"]}">{esc(metrics["last_push"])}</text>
-
-    <rect x="190" y="70" width="174" height="58" rx="10" fill="{t["card2"]}" stroke="{t["border"]}" stroke-width="1"/>
-    <text x="204" y="92" class="mono" font-size="10" fill="{t["muted"]}" letter-spacing="1">STARS / FOLLOWERS</text>
-    <text x="204" y="117" class="sans" font-size="20" font-weight="800" fill="{t["violet"]}">{metrics["total_stars"]} ★ · {metrics["followers"]}</text>
+    <rect x="250" width="114" height="58" rx="6" fill="{t["surface2"]}" stroke="{t["border_subtle"]}" stroke-width="1"/>
+    <text x="262" y="21" class="mono" font-size="9" fill="{t["muted"]}" letter-spacing="0.8">LAST COMMIT</text>
+    <text x="262" y="45" class="mono" font-size="13.5" font-weight="700" fill="{t["text"]}">{esc(metrics["last_push"])}</text>
   </g>
 
-  <!-- Real Language Distribution -->
-  <text x="510" y="212" class="mono" font-size="10.5" fill="{t["muted"]}" letter-spacing="1">LANGUAGE BREAKDOWN (API VERIFIED)</text>
-  <g transform="translate(510, 222)">
-    <rect width="356" height="10" rx="5" fill="{t["bar_bg"]}"/>
-    <g clip-path="url(#bar-clip-{mode})">{"".join(bar_rects)}</g>
+  <!-- Language Distribution -->
+  <text x="510" y="150" class="mono" font-size="9.5" font-weight="600" fill="{t["muted"]}" letter-spacing="1.1">LANGUAGE DISTRIBUTION</text>
+  <g transform="translate(510, 160)">
+    <rect width="364" height="8" rx="4" fill="{t["bar_bg"]}"/>
+    <g clip-path="url(#corp-bar-{mode})">{"".join(bar_rects)}</g>
   </g>
-  <g transform="translate(510, 244)">
+  <g transform="translate(510, 180)">
     {"".join(legend_svg)}
   </g>
 
-  <text x="874" y="303" text-anchor="end" class="mono" font-size="9" fill="{t["muted"]}">{esc(sync_label)}</text>
+  <text x="874" y="238" text-anchor="end" class="mono" font-size="9" fill="{t["muted"]}">{esc(sync_label)}</text>
 </svg>
 '''
 
@@ -450,29 +380,27 @@ def render_projects(cfg: dict, metrics: dict, mode: str) -> str:
 
     for i, proj in enumerate(projects):
         x0 = 0 if i == 0 else 458
-        accent = proj.get("accent", t["cyan"])
-        desc_lines = wrap_lines(proj["summary"], 52, 3)
+        desc_lines = wrap_lines(proj["summary"], 53, 3)
         desc_svg = "".join(
-            f'<text x="26" y="{94 + li * 20}" class="sans" font-size="13" fill="{t["text_soft"]}">{esc(line)}</text>'
+            f'<text x="26" y="{94 + li * 20}" class="sans" font-size="12.8" fill="{t["text_secondary"]}">{esc(line)}</text>'
             for li, line in enumerate(desc_lines)
         )
 
-        # Stack chips neatly positioned (compact enough to fit all 5 tags cleanly)
+        # Clean square-cornered technical tags
         chips_svg = []
         cx = 26
         for tag in proj["stack"][:5]:
-            w = max(50, len(tag) * 6.8 + 16)
+            w = max(46, len(tag) * 6.3 + 14)
             if cx + w > 420:
                 break
             chips_svg.append(
-                f'<g transform="translate({cx:.0f}, 172)">'
-                f'<rect width="{w:.0f}" height="24" rx="12" fill="{t["chip_bg"]}" stroke="{t["chip_border"]}" stroke-width="1"/>'
-                f'<text x="{w / 2:.1f}" y="16" text-anchor="middle" class="mono" font-size="10" fill="{t["text_soft"]}">{esc(tag)}</text>'
+                f'<g transform="translate({cx:.0f}, 168)">'
+                f'<rect width="{w:.0f}" height="23" rx="4" fill="{t["tag_bg"]}" stroke="{t["tag_border"]}" stroke-width="1"/>'
+                f'<text x="{w / 2:.1f}" y="15.5" text-anchor="middle" class="mono" font-size="9.8" fill="{t["text_secondary"]}">{esc(tag)}</text>'
                 f"</g>"
             )
-            cx += w + 6
+            cx += w + 5
 
-        # Optional live KB footer for repo if available
         repo_key = proj.get("repo", "")
         rlangs = metrics.get("repo_langs", {}).get(repo_key)
         if rlangs:
@@ -480,63 +408,63 @@ def render_projects(cfg: dict, metrics: dict, mode: str) -> str:
             top2 = sorted(rlangs.items(), key=lambda kv: kv[1], reverse=True)[:2]
             foot = " · ".join(f"{k} {round(v * 100 / tot)}%" for k, v in top2) + f" · {round(tot / 1024)} KB"
         else:
-            foot = "Three.js · WebGL2 · PBR/GLB · 60 FPS TV Budget"
+            foot = proj.get("footer_fallback", "Production Architecture")
 
         cards.append(
             f'<g transform="translate({x0}, 0)">'
-            f'<rect x="0.5" y="0.5" width="441" height="239" rx="14" fill="{t["card"]}" stroke="{t["border"]}" stroke-width="1"/>'
-            f'<rect x="1" y="1" width="440" height="4" rx="2" fill="{accent}"/>'
-            f'<text x="26" y="34" class="mono" font-size="10" font-weight="700" fill="{accent}" letter-spacing="1.2">{esc(proj["badge"])}</text>'
-            f'<text x="415" y="34" text-anchor="end" class="mono" font-size="10.5" fill="{t["muted"]}">0{i + 1} // FEATURED</text>'
-            f'<text x="26" y="64" class="sans" font-size="21" font-weight="800" fill="{t["text"]}">{esc(proj["title"])}</text>'
+            f'<rect x="0.5" y="0.5" width="441" height="235" rx="10" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1"/>'
+            f'<rect x="0.5" y="0.5" width="441" height="3" rx="1.5" fill="{t["accent"]}" opacity="{0.9 if i == 0 else 0.55}"/>'
+            f'<text x="26" y="34" class="mono" font-size="9.5" font-weight="600" fill="{t["accent"]}" letter-spacing="1.2">{esc(proj["category"])}</text>'
+            f'<text x="415" y="34" text-anchor="end" class="mono" font-size="10" fill="{t["muted"]}">CASE 0{i + 1}</text>'
+            f'<text x="26" y="64" class="sans" font-size="19.5" font-weight="700" fill="{t["text"]}">{esc(proj["title"])}</text>'
             f'{desc_svg}'
             f'{"".join(chips_svg)}'
-            f'<line x1="26" y1="210" x2="415" y2="210" stroke="{t["border"]}" stroke-width="1"/>'
-            f'<text x="26" y="228" class="mono" font-size="10.5" fill="{t["muted"]}">{esc(foot)}</text>'
-            f'<text x="415" y="228" text-anchor="end" class="mono" font-size="10.5" font-weight="700" fill="{accent}">EXPLORE →</text>'
+            f'<line x1="26" y1="205" x2="415" y2="205" stroke="{t["border_subtle"]}" stroke-width="1"/>'
+            f'<text x="26" y="223" class="mono" font-size="10" fill="{t["muted"]}">{esc(foot)}</text>'
+            f'<text x="415" y="223" text-anchor="end" class="sans" font-size="11" font-weight="600" fill="{t["accent"]}">View repository →</text>'
             f"</g>"
         )
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="240" viewBox="0 0 900 240" role="img" aria-label="Featured Engineering Projects">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="236" viewBox="0 0 900 236" role="img" aria-label="Selected Engineering Work">
   <style>
-    .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }}
     .sans {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }}
+    .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }}
   </style>
   {"".join(cards)}
 </svg>
 '''
 
 
-def render_architecture(cfg: dict, mode: str) -> str:
+def render_competencies(cfg: dict, mode: str) -> str:
     t = THEMES[mode]
-    pillars = cfg["pillars"][:4]
+    cols = cfg["competencies"][:4]
     col_w = 213
     gap = 16
     blocks = []
 
-    for i, pil in enumerate(pillars):
+    for i, col in enumerate(cols):
         x0 = i * (col_w + gap)
-        accent = pil.get("accent", t["cyan"])
-        items_svg = []
-        for j, item in enumerate(pil["items"][:4]):
-            y = 58 + j * 34
-            items_svg.append(
-                f'<rect x="14" y="{y}" width="{col_w - 28}" height="26" rx="7" fill="{t["card2"]}" stroke="{t["border"]}" stroke-width="1"/>'
-                f'<circle cx="27" cy="{y + 13}" r="3" fill="{accent}"/>'
-                f'<text x="38" y="{y + 17}" class="mono" font-size="11" fill="{t["text_soft"]}">{esc(item)}</text>'
+        rows_svg = []
+        for j, item in enumerate(col["items"][:4]):
+            y = 76 + j * 28
+            rows_svg.append(
+                f'<rect x="18" y="{y - 8}" width="4" height="4" rx="1" fill="{t["accent"]}" opacity="0.85"/>'
+                f'<text x="30" y="{y - 2}" class="sans" font-size="12.5" fill="{t["text_secondary"]}">{esc(item)}</text>'
             )
 
         blocks.append(
             f'<g transform="translate({x0}, 0)">'
-            f'<rect x="0.5" y="0.5" width="{col_w - 1}" height="207" rx="12" fill="{t["card"]}" stroke="{t["border"]}" stroke-width="1"/>'
-            f'<rect x="14" y="14" width="28" height="3" rx="1.5" fill="{accent}"/>'
-            f'<text x="14" y="38" class="mono" font-size="11" font-weight="700" fill="{t["text"]}" letter-spacing="0.9">{esc(pil["title"])}</text>'
-            f'{"".join(items_svg)}'
+            f'<rect x="0.5" y="0.5" width="{col_w - 1}" height="183" rx="10" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1"/>'
+            f'<text x="18" y="28" class="mono" font-size="9.5" font-weight="600" fill="{t["accent"]}" letter-spacing="1.2">{esc(col["code"])}</text>'
+            f'<text x="18" y="47" class="sans" font-size="13.5" font-weight="700" fill="{t["text"]}">{esc(col["title"])}</text>'
+            f'<line x1="18" y1="57" x2="{col_w - 18}" y2="57" stroke="{t["border_subtle"]}" stroke-width="1"/>'
+            f'{"".join(rows_svg)}'
             f"</g>"
         )
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="208" viewBox="0 0 900 208" role="img" aria-label="Engineering Architecture Matrix">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="184" viewBox="0 0 900 184" role="img" aria-label="Core Technical Competencies">
   <style>
+    .sans {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }}
     .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }}
   </style>
   {"".join(blocks)}
@@ -546,34 +474,19 @@ def render_architecture(cfg: dict, mode: str) -> str:
 
 def render_footer(cfg: dict, mode: str) -> str:
     t = THEMES[mode]
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="92" viewBox="0 0 900 92" role="img" aria-label="Connect with Gabriel Lima Monroi">
-  <defs>
-    <linearGradient id="fgrad-{mode}" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="{t["cyan"]}"/>
-      <stop offset="50%" stop-color="{t["violet"]}"/>
-      <stop offset="100%" stop-color="{t["amber"]}"/>
-    </linearGradient>
-    <clipPath id="fclip-{mode}">
-      <rect x="0.5" y="0.5" width="899" height="91" rx="14"/>
-    </clipPath>
-  </defs>
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="74" viewBox="0 0 900 74" role="img" aria-label="Contact Gabriel Lima Monroi on LinkedIn">
   <style>
-    .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }}
     .sans {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }}
-    @keyframes waveSlide {{ 0% {{ stroke-dashoffset: 0; }} 100% {{ stroke-dashoffset: -160; }} }}
-    .wave {{ stroke-dasharray: 24 12; animation: waveSlide 5s linear infinite; }}
+    .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }}
   </style>
-  <g clip-path="url(#fclip-{mode})">
-    <rect width="900" height="92" fill="{t["card"]}"/>
-    <path class="wave" d="M 0 74 Q 150 56 300 74 T 600 74 T 900 74" fill="none" stroke="url(#fgrad-{mode})" stroke-width="2" opacity="0.65"/>
-    <text x="32" y="36" class="sans" font-size="16" font-weight="800" fill="{t["text"]}">Let&apos;s build something that actually ships.</text>
-    <text x="32" y="56" class="mono" font-size="11.5" fill="{t["muted"]}">linkedin.com/in/gabriel-lima-monroi-7344a393  ·  github.com/{esc(cfg["github_username"])}</text>
-    <g transform="translate(702, 22)">
-      <rect width="166" height="36" rx="18" fill="{t["cyan_dim"]}" stroke="{t["cyan"]}" stroke-width="1.2"/>
-      <text x="83" y="22.5" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="{t["cyan"]}">LINKEDIN CONNECT ↗</text>
-    </g>
+  <rect x="0.5" y="0.5" width="899" height="73" rx="10" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="4" height="73" rx="2" fill="{t["accent"]}"/>
+  <text x="28" y="32" class="sans" font-size="14.5" font-weight="700" fill="{t["text"]}">{esc(cfg["display_name"])} · Software Engineering</text>
+  <text x="28" y="52" class="mono" font-size="11" fill="{t["muted"]}">linkedin.com/in/gabriel-lima-monroi-7344a393  ·  github.com/{esc(cfg["github_username"])}</text>
+  <g transform="translate(706, 19)">
+    <rect width="168" height="36" rx="6" fill="{t["accent_soft"]}" stroke="{t["accent_border"]}" stroke-width="1"/>
+    <text x="84" y="22.5" text-anchor="middle" class="sans" font-size="12" font-weight="600" fill="{t["accent"]}">LinkedIn Profile →</text>
   </g>
-  <rect x="0.5" y="0.5" width="899" height="91" rx="14" fill="none" stroke="{t["border"]}" stroke-width="1"/>
 </svg>
 '''
 
@@ -589,14 +502,14 @@ def main() -> int:
         outputs[f"hero-{mode}.svg"] = render_hero(cfg, metrics, mode)
         outputs[f"telemetry-{mode}.svg"] = render_telemetry(cfg, metrics, mode)
         outputs[f"projects-{mode}.svg"] = render_projects(cfg, metrics, mode)
-        outputs[f"architecture-{mode}.svg"] = render_architecture(cfg, mode)
+        outputs[f"architecture-{mode}.svg"] = render_competencies(cfg, mode)
         outputs[f"footer-{mode}.svg"] = render_footer(cfg, mode)
 
     for filename, content in outputs.items():
         (ASSETS_DIR / filename).write_text(content, encoding="utf-8", newline="\n")
 
     print(
-        f"Rendered {len(outputs)} SVGs for @{cfg['github_username']} "
+        f"Rendered {len(outputs)} corporate SVGs for @{cfg['github_username']} "
         f"(live={metrics['live']}, repos={metrics['public_repos']}, code={metrics['total_kb']}KB)"
     )
     return 0

@@ -2,58 +2,59 @@
   "github_username": "M0nroi",
   "display_name": "Gabriel Lima Monroi",
   "handle": "@M0nroi",
-  "headline": "Software Engineer · Real-Time Systems, 3D WebGL & Automation",
-  "tagline": "Building high-performance real-time systems, interactive 3D engines, and intelligent automation.",
-  "status": "OPEN TO HIGH-IMPACT ENGINEERING CHALLENGES",
-  "location": "Brasil",
+  "eyebrow": "SOFTWARE ENGINEERING · SYSTEMS ARCHITECTURE",
+  "headline": "Software Engineer — Distributed Systems, Real-Time Applications & Automation",
+  "tagline": "Designing reliable architectures, high-throughput automation pipelines, and low-latency web applications.",
+  "availability": "Available for senior engineering & technical collaboration",
+  "location": "Brazil",
   "linkedin_url": "https://www.linkedin.com/in/gabriel-lima-monroi-7344a393/",
   "huggingface_url": "https://huggingface.co/spaces/monroi/flight-monitor",
-  "career": {
-    "current_role": "Software Engineer (atualize com seu cargo do LinkedIn)",
-    "focus": "Real-Time · WebGL2 / 3D · Automation",
-    "languages_spoken": "Português (BR) · English",
-    "linkedin_synced": false
-  },
+  "executive_summary": [
+    { "label": "SPECIALIZATION", "value": "Real-Time Systems, Full-Stack & Automation" },
+    { "label": "CORE STACK", "value": "TypeScript, Python, Node.js, C++20, Docker" },
+    { "label": "ARCHITECTURE", "value": "Protobuf, WebSockets, WebGL2, CI/CD Pipelines" },
+    { "label": "LANGUAGES", "value": "Portuguese (Native) · English (Technical)" }
+  ],
   "featured_projects": [
     {
       "repo": "M0nroi/flight-monitor",
-      "title": "FlyDeal Flight Monitor",
-      "badge": "LIVE · HF SPACES",
-      "accent": "#38bdf8",
+      "title": "FlyDeal Flight Intelligence",
+      "category": "PRODUCTION · DATA & AUTOMATION",
       "url": "https://github.com/M0nroi/flight-monitor",
-      "summary": "Real-time flight fare scanner with direct Protobuf queries, flexible date ranges, smart routing, Turso DB & Telegram/Discord alerts.",
-      "stack": ["TypeScript", "Python", "Protobuf", "Turso", "Docker"]
+      "summary": "Automated airfare monitoring engine using direct Protobuf queries, flexible date-window routing, Turso persistence, and real-time Telegram/Discord alerting.",
+      "stack": ["TypeScript", "Python", "Protobuf", "Turso", "Docker"],
+      "footer_fallback": "Live deployment on Hugging Face Spaces"
     },
     {
       "repo": "games-hub",
-      "title": "GamesHub TV & 3D Engine",
-      "badge": "WEBGL2 · ANDROID TV",
-      "accent": "#f59e0b",
+      "title": "Real-Time 3D & Embedded TV Engine",
+      "category": "ARCHITECTURE · GRAPHICS & REAL-TIME",
       "url": "https://github.com/M0nroi",
-      "summary": "Multiplayer 3D arcade platform built for desktop & entry-level Smart TVs (Mali-G31), featuring PBR/GLB pipelines, Colyseus & DualSense haptics.",
-      "stack": ["Three.js", "TypeScript", "Colyseus", "WebGL2", "Android TV"]
+      "summary": "Cross-platform multiplayer 3D runtime engineered for desktop and constrained Android TV GPUs (Mali-G31), with GLB/PBR pipelines and automated FPS telemetry.",
+      "stack": ["TypeScript", "Three.js", "WebGL2", "WebSockets", "Android TV"],
+      "footer_fallback": "60 FPS TV Budget · Automated Playwright QA"
     }
   ],
-  "pillars": [
+  "competencies": [
     {
-      "title": "SYSTEMS & CORE",
-      "accent": "#38bdf8",
-      "items": ["TypeScript", "Python", "C++20 / Native", "Node.js"]
+      "code": "01",
+      "title": "Languages & Core",
+      "items": ["TypeScript (Strict)", "Python 3", "C++20 / Systems", "Node.js Runtime"]
     },
     {
-      "title": "REAL-TIME & 3D",
-      "accent": "#a78bfa",
-      "items": ["Three.js / WebGL2", "Colyseus / WebSockets", "GLTF / PBR", "Android TV / Gamepad"]
+      "code": "02",
+      "title": "Web & Real-Time",
+      "items": ["WebSockets / Colyseus", "Three.js / WebGL2", "Protobuf & REST APIs", "Android TV / WebView"]
     },
     {
-      "title": "AUTOMATION & DATA",
-      "accent": "#34d399",
-      "items": ["Protobuf / Protocols", "Playwright / QA", "Turso / SQLite", "Alert Pipelines"]
+      "code": "03",
+      "title": "Data & Automation",
+      "items": ["Playwright E2E / QA", "Turso & SQLite", "Scraping & Indexing", "Webhook Alerting"]
     },
     {
-      "title": "INFRA & DELIVERY",
-      "accent": "#f59e0b",
-      "items": ["Docker / Compose", "GitHub Actions", "HF Spaces / Render", "FPS Telemetry"]
+      "code": "04",
+      "title": "Infrastructure",
+      "items": ["Docker & Compose", "GitHub Actions CI/CD", "Cloud Deployment", "GPU / FPS Profiling"]
     }
   ]
 }
