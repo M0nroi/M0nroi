@@ -2,59 +2,80 @@
   "github_username": "M0nroi",
   "display_name": "Gabriel Lima Monroi",
   "handle": "@M0nroi",
-  "eyebrow": "SOFTWARE ENGINEERING · SYSTEMS ARCHITECTURE",
-  "headline": "Software Engineer — Distributed Systems, Real-Time Applications & Automation",
-  "tagline": "Designing reliable architectures, high-throughput automation pipelines, and low-latency web applications.",
-  "availability": "Available for senior engineering & technical collaboration",
-  "location": "Brazil",
+  "edition": "ENGINEERING DOSSIER · 2026",
+  "headline": "Software Engineer — Distributed Systems, Real-Time 3D & Protocol Automation",
+  "tagline": "Architecting resilient pipelines, low-latency interactive runtimes, and measurable performance.",
+  "availability": "Open to senior engineering & technical architecture",
+  "location": "Brazil (UTC-3)",
   "linkedin_url": "https://www.linkedin.com/in/gabriel-lima-monroi-7344a393/",
   "huggingface_url": "https://huggingface.co/spaces/monroi/flight-monitor",
-  "executive_summary": [
-    { "label": "SPECIALIZATION", "value": "Real-Time Systems, Full-Stack & Automation" },
-    { "label": "CORE STACK", "value": "TypeScript, Python, Node.js, C++20, Docker" },
-    { "label": "ARCHITECTURE", "value": "Protobuf, WebSockets, WebGL2, CI/CD Pipelines" },
-    { "label": "LANGUAGES", "value": "Portuguese (Native) · English (Technical)" }
+  "principles": [
+    {
+      "num": "01",
+      "title": "Protocol-First Automation",
+      "detail": "Direct Protobuf & API integrations engineered for speed over brittle browser scraping."
+    },
+    {
+      "num": "02",
+      "title": "Constrained-Hardware Performance",
+      "detail": "Deterministic frame budgets, draw-call ceilings, and profiling down to low-end GPUs."
+    },
+    {
+      "num": "03",
+      "title": "Self-Verifying Delivery",
+      "detail": "Automated Playwright E2E, CI telemetry pipelines, and containerized cloud rollouts."
+    }
   ],
   "featured_projects": [
     {
       "repo": "M0nroi/flight-monitor",
       "title": "FlyDeal Flight Intelligence",
-      "category": "PRODUCTION · DATA & AUTOMATION",
+      "category": "PRODUCTION · PROTOCOL & DATA",
       "url": "https://github.com/M0nroi/flight-monitor",
-      "summary": "Automated airfare monitoring engine using direct Protobuf queries, flexible date-window routing, Turso persistence, and real-time Telegram/Discord alerting.",
+      "summary": "Real-time airfare engine using direct Protobuf queries, multi-window route optimization, Turso persistence & Telegram/Discord alerts.",
+      "nodes": ["Protobuf", "Router", "Turso DB", "Alerts"],
       "stack": ["TypeScript", "Python", "Protobuf", "Turso", "Docker"],
-      "footer_fallback": "Live deployment on Hugging Face Spaces"
+      "kpi": "Live on Hugging Face Spaces"
     },
     {
       "repo": "games-hub",
-      "title": "Real-Time 3D & Embedded TV Engine",
-      "category": "ARCHITECTURE · GRAPHICS & REAL-TIME",
+      "title": "Real-Time 3D & Embedded TV Runtime",
+      "category": "ARCHITECTURE · WEBGL2 & REAL-TIME",
       "url": "https://github.com/M0nroi",
-      "summary": "Cross-platform multiplayer 3D runtime engineered for desktop and constrained Android TV GPUs (Mali-G31), with GLB/PBR pipelines and automated FPS telemetry.",
+      "summary": "Multiplayer WebGL2/Three.js engine built for desktop & Android TV (Mali-G31), with GLB/PBR pipelines, Colyseus sync & FPS benchmarks.",
+      "nodes": ["GLB / PBR", "WebGL2", "Colyseus", "60 FPS TV"],
       "stack": ["TypeScript", "Three.js", "WebGL2", "WebSockets", "Android TV"],
-      "footer_fallback": "60 FPS TV Budget · Automated Playwright QA"
+      "kpi": "<65 Draw Calls · Automated QA"
     }
+  ],
+  "radar": [
+    { "axis": "Systems", "score": 0.90 },
+    { "axis": "Real-Time", "score": 0.92 },
+    { "axis": "3D / GPU", "score": 0.86 },
+    { "axis": "Protocols", "score": 0.88 },
+    { "axis": "Automation", "score": 0.94 },
+    { "axis": "Cloud / CI", "score": 0.82 }
   ],
   "competencies": [
     {
       "code": "01",
       "title": "Languages & Core",
-      "items": ["TypeScript (Strict)", "Python 3", "C++20 / Systems", "Node.js Runtime"]
+      "items": ["TypeScript · Strict", "Python 3", "C++20 / Native", "Node.js"]
     },
     {
       "code": "02",
-      "title": "Web & Real-Time",
-      "items": ["WebSockets / Colyseus", "Three.js / WebGL2", "Protobuf & REST APIs", "Android TV / WebView"]
+      "title": "Real-Time & 3D",
+      "items": ["Three.js / WebGL2", "Colyseus / WS", "GLTF / PBR", "Android TV"]
     },
     {
       "code": "03",
-      "title": "Data & Automation",
-      "items": ["Playwright E2E / QA", "Turso & SQLite", "Scraping & Indexing", "Webhook Alerting"]
+      "title": "Data & Protocols",
+      "items": ["Protobuf / REST", "Playwright QA", "Turso / SQLite", "Alert Pipelines"]
     },
     {
       "code": "04",
-      "title": "Infrastructure",
-      "items": ["Docker & Compose", "GitHub Actions CI/CD", "Cloud Deployment", "GPU / FPS Profiling"]
+      "title": "Infra & Telemetry",
+      "items": ["Docker / Compose", "GitHub Actions", "HF Spaces / Cloud", "FPS Profiling"]
     }
   ]
 }
