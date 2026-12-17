@@ -26,14 +26,14 @@
   <!-- Donut Chart -->
   <g transform="translate(524, 102)">
     <circle r="38.0" fill="none" stroke="#1a2538" stroke-width="11"/>
-    <circle cx="0" cy="0" r="38.0" fill="none" stroke="#2563eb" stroke-width="11" stroke-dasharray="112.22 126.54" stroke-dashoffset="-0.00" transform="rotate(-90)"/><circle cx="0" cy="0" r="38.0" fill="none" stroke="#0ea5e9" stroke-width="11" stroke-dasharray="106.49 132.27" stroke-dashoffset="-112.22" transform="rotate(-90)"/><circle cx="0" cy="0" r="38.0" fill="none" stroke="#64748b" stroke-width="11" stroke-dasharray="19.10 219.66" stroke-dashoffset="-218.71" transform="rotate(-90)"/><circle cx="0" cy="0" r="38.0" fill="none" stroke="#94a3b8" stroke-width="11" stroke-dasharray="2.50 236.26" stroke-dashoffset="-237.81" transform="rotate(-90)"/>
-    <text x="0" y="-2" text-anchor="middle" class="sans" font-size="13" font-weight="800" fill="#f8fafc">1.09 MB</text>
+    <circle cx="0" cy="0" r="38.0" fill="none" stroke="#2563eb" stroke-width="11" stroke-dasharray="111.26 127.50" stroke-dashoffset="-0.00" transform="rotate(-90)"/><circle cx="0" cy="0" r="38.0" fill="none" stroke="#0ea5e9" stroke-width="11" stroke-dasharray="107.44 131.32" stroke-dashoffset="-111.26" transform="rotate(-90)"/><circle cx="0" cy="0" r="38.0" fill="none" stroke="#64748b" stroke-width="11" stroke-dasharray="18.86 219.90" stroke-dashoffset="-218.71" transform="rotate(-90)"/><circle cx="0" cy="0" r="38.0" fill="none" stroke="#94a3b8" stroke-width="11" stroke-dasharray="2.50 236.26" stroke-dashoffset="-237.57" transform="rotate(-90)"/>
+    <text x="0" y="-2" text-anchor="middle" class="sans" font-size="13" font-weight="800" fill="#f8fafc">1.10 MB</text>
     <text x="0" y="12" text-anchor="middle" class="mono" font-size="8.5" fill="#7e91ab">INDEXED</text>
   </g>
 
   <!-- Language Legend -->
   <g transform="translate(592, 62)">
-    <g transform="translate(0, 0)"><rect x="0" y="2" width="8" height="8" rx="2" fill="#2563eb"/><text x="15" y="10" class="sans" font-size="11.5" fill="#cbd5e1">TypeScript</text><text x="152" y="10" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#f8fafc">47.0%</text></g><g transform="translate(0, 21)"><rect x="0" y="2" width="8" height="8" rx="2" fill="#0ea5e9"/><text x="15" y="10" class="sans" font-size="11.5" fill="#cbd5e1">Python</text><text x="152" y="10" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#f8fafc">44.6%</text></g><g transform="translate(0, 42)"><rect x="0" y="2" width="8" height="8" rx="2" fill="#64748b"/><text x="15" y="10" class="sans" font-size="11.5" fill="#cbd5e1">HTML</text><text x="152" y="10" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#f8fafc">8.0%</text></g><g transform="translate(0, 63)"><rect x="0" y="2" width="8" height="8" rx="2" fill="#94a3b8"/><text x="15" y="10" class="sans" font-size="11.5" fill="#cbd5e1">JavaScript</text><text x="152" y="10" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#f8fafc">0.2%</text></g>
+    <g transform="translate(0, 0)"><rect x="0" y="2" width="8" height="8" rx="2" fill="#2563eb"/><text x="15" y="10" class="sans" font-size="11.5" fill="#cbd5e1">TypeScript</text><text x="152" y="10" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#f8fafc">46.6%</text></g><g transform="translate(0, 21)"><rect x="0" y="2" width="8" height="8" rx="2" fill="#0ea5e9"/><text x="15" y="10" class="sans" font-size="11.5" fill="#cbd5e1">Python</text><text x="152" y="10" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#f8fafc">45.0%</text></g><g transform="translate(0, 42)"><rect x="0" y="2" width="8" height="8" rx="2" fill="#64748b"/><text x="15" y="10" class="sans" font-size="11.5" fill="#cbd5e1">HTML</text><text x="152" y="10" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#f8fafc">7.9%</text></g><g transform="translate(0, 63)"><rect x="0" y="2" width="8" height="8" rx="2" fill="#94a3b8"/><text x="15" y="10" class="sans" font-size="11.5" fill="#cbd5e1">JavaScript</text><text x="152" y="10" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#f8fafc">0.2%</text></g>
   </g>
 
   <!-- Right Vertical KPI Mini-Column -->
@@ -43,23 +43,23 @@
     <text x="0" y="31" class="sans" font-size="20" font-weight="800" fill="#f8fafc">2</text>
 
     <text x="0" y="57" class="mono" font-size="8.5" fill="#7e91ab" letter-spacing="0.8">LAST PUSH</text>
-    <text x="0" y="75" class="mono" font-size="12.5" font-weight="700" fill="#3b82f6">2026-12-16</text>
+    <text x="0" y="75" class="mono" font-size="12.5" font-weight="700" fill="#3b82f6">2026-12-17</text>
   </g>
 
   <!-- BOTTOM-RIGHT BENTO: 14-Day Real Activity Sparkline -->
   <rect x="444.5" y="176.5" width="455" height="117" rx="12" fill="#0e141f" stroke="#1e2a3d" stroke-width="1"/>
   <text x="470" y="202" class="mono" font-size="10" font-weight="700" fill="#3b82f6" letter-spacing="1.4">ACTIVITY CADENCE (14 DAYS)</text>
-  <text x="874" y="202" text-anchor="end" class="mono" font-size="10" font-weight="600" fill="#f8fafc">6 public events</text>
+  <text x="874" y="202" text-anchor="end" class="mono" font-size="10" font-weight="600" fill="#f8fafc">8 public events</text>
 
   <g transform="translate(472, 218)">
     <line x1="0" y1="44" x2="398" y2="44" stroke="#172131" stroke-width="1"/>
     <line x1="0" y1="22" x2="398" y2="22" stroke="#172131" stroke-width="1" stroke-dasharray="3 4"/>
-    <path d="M 0.0 42.0 L 30.6 42.0 L 61.2 42.0 L 91.8 42.0 L 122.5 42.0 L 153.1 42.0 L 183.7 42.0 L 214.3 42.0 L 244.9 42.0 L 275.5 4.0 L 306.2 23.0 L 336.8 42.0 L 367.4 42.0 L 398.0 42.0 L 398.0 44.0 L 0 44.0 Z" fill="url(#spark-fill-dark)"/>
-    <path d="M 0.0 42.0 L 30.6 42.0 L 61.2 42.0 L 91.8 42.0 L 122.5 42.0 L 153.1 42.0 L 183.7 42.0 L 214.3 42.0 L 244.9 42.0 L 275.5 4.0 L 306.2 23.0 L 336.8 42.0 L 367.4 42.0 L 398.0 42.0" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-    <circle cx="275.5" cy="4.0" r="3" fill="#3b82f6" stroke="#0e141f" stroke-width="1.4"/><circle cx="306.2" cy="23.0" r="3" fill="#3b82f6" stroke="#0e141f" stroke-width="1.4"/>
+    <path d="M 0.0 42.0 L 30.6 42.0 L 61.2 42.0 L 91.8 42.0 L 122.5 42.0 L 153.1 42.0 L 183.7 42.0 L 214.3 42.0 L 244.9 4.0 L 275.5 23.0 L 306.2 42.0 L 336.8 42.0 L 367.4 23.0 L 398.0 42.0 L 398.0 44.0 L 0 44.0 Z" fill="url(#spark-fill-dark)"/>
+    <path d="M 0.0 42.0 L 30.6 42.0 L 61.2 42.0 L 91.8 42.0 L 122.5 42.0 L 153.1 42.0 L 183.7 42.0 L 214.3 42.0 L 244.9 4.0 L 275.5 23.0 L 306.2 42.0 L 336.8 42.0 L 367.4 23.0 L 398.0 42.0" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="244.9" cy="4.0" r="3" fill="#3b82f6" stroke="#0e141f" stroke-width="1.4"/><circle cx="275.5" cy="23.0" r="3" fill="#3b82f6" stroke="#0e141f" stroke-width="1.4"/><circle cx="367.4" cy="23.0" r="3" fill="#3b82f6" stroke="#0e141f" stroke-width="1.4"/>
   </g>
 
   <text x="470" y="282" class="mono" font-size="8.8" fill="#7e91ab">T-14D</text>
-  <text x="670" y="282" text-anchor="middle" class="mono" font-size="8.8" fill="#7e91ab">SYNCED · 2026-12-16 19:50 UTC</text>
+  <text x="670" y="282" text-anchor="middle" class="mono" font-size="8.8" fill="#7e91ab">SYNCED · 2026-12-17 12:06 UTC</text>
   <text x="874" y="282" text-anchor="end" class="mono" font-size="8.8" fill="#7e91ab">TODAY</text>
 </svg>
