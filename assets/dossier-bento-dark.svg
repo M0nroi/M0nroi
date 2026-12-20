@@ -43,7 +43,7 @@
     <text x="0" y="31" class="sans" font-size="20" font-weight="800" fill="#f8fafc">2</text>
 
     <text x="0" y="57" class="mono" font-size="8.5" fill="#7e91ab" letter-spacing="0.8">LAST PUSH</text>
-    <text x="0" y="75" class="mono" font-size="12.5" font-weight="700" fill="#3b82f6">2026-12-19</text>
+    <text x="0" y="75" class="mono" font-size="12.5" font-weight="700" fill="#3b82f6">2026-12-20</text>
   </g>
 
   <!-- BOTTOM-RIGHT BENTO: 14-Day Real Activity Sparkline -->
@@ -54,12 +54,12 @@
   <g transform="translate(472, 218)">
     <line x1="0" y1="44" x2="398" y2="44" stroke="#172131" stroke-width="1"/>
     <line x1="0" y1="22" x2="398" y2="22" stroke="#172131" stroke-width="1" stroke-dasharray="3 4"/>
-    <path d="M 0.0 42.0 L 30.6 42.0 L 61.2 42.0 L 91.8 42.0 L 122.5 42.0 L 153.1 42.0 L 183.7 4.0 L 214.3 23.0 L 244.9 42.0 L 275.5 42.0 L 306.2 23.0 L 336.8 42.0 L 367.4 42.0 L 398.0 42.0 L 398.0 44.0 L 0 44.0 Z" fill="url(#spark-fill-dark)"/>
-    <path d="M 0.0 42.0 L 30.6 42.0 L 61.2 42.0 L 91.8 42.0 L 122.5 42.0 L 153.1 42.0 L 183.7 4.0 L 214.3 23.0 L 244.9 42.0 L 275.5 42.0 L 306.2 23.0 L 336.8 42.0 L 367.4 42.0 L 398.0 42.0" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-    <circle cx="183.7" cy="4.0" r="3" fill="#3b82f6" stroke="#0e141f" stroke-width="1.4"/><circle cx="214.3" cy="23.0" r="3" fill="#3b82f6" stroke="#0e141f" stroke-width="1.4"/><circle cx="306.2" cy="23.0" r="3" fill="#3b82f6" stroke="#0e141f" stroke-width="1.4"/>
+    <path d="M 0.0 42.0 L 30.6 42.0 L 61.2 42.0 L 91.8 42.0 L 122.5 42.0 L 153.1 4.0 L 183.7 23.0 L 214.3 42.0 L 244.9 42.0 L 275.5 23.0 L 306.2 42.0 L 336.8 42.0 L 367.4 42.0 L 398.0 42.0 L 398.0 44.0 L 0 44.0 Z" fill="url(#spark-fill-dark)"/>
+    <path d="M 0.0 42.0 L 30.6 42.0 L 61.2 42.0 L 91.8 42.0 L 122.5 42.0 L 153.1 4.0 L 183.7 23.0 L 214.3 42.0 L 244.9 42.0 L 275.5 23.0 L 306.2 42.0 L 336.8 42.0 L 367.4 42.0 L 398.0 42.0" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="153.1" cy="4.0" r="3" fill="#3b82f6" stroke="#0e141f" stroke-width="1.4"/><circle cx="183.7" cy="23.0" r="3" fill="#3b82f6" stroke="#0e141f" stroke-width="1.4"/><circle cx="275.5" cy="23.0" r="3" fill="#3b82f6" stroke="#0e141f" stroke-width="1.4"/>
   </g>
 
   <text x="470" y="282" class="mono" font-size="8.8" fill="#7e91ab">T-14D</text>
-  <text x="670" y="282" text-anchor="middle" class="mono" font-size="8.8" fill="#7e91ab">SYNCED · 2026-12-19 11:14 UTC</text>
+  <text x="670" y="282" text-anchor="middle" class="mono" font-size="8.8" fill="#7e91ab">SYNCED · 2026-12-20 11:23 UTC</text>
   <text x="874" y="282" text-anchor="end" class="mono" font-size="8.8" fill="#7e91ab">TODAY</text>
 </svg>
