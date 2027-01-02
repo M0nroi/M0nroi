@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="352" height="222" viewBox="0 0 352 222" role="img">
+<title>Code by language: TypeScript 60%, Python 28%, HTML 11%, Other &lt;1%</title>
+<style>
+text { font-family: -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif; font-size: 13px; fill: #1f2328 }
+.titulo { font-size: 17px; font-weight: 600 }
+.apoio { font-size: 13px; fill: #59636e }
+.num { font-variant-numeric: tabular-nums }
+.sobe { transform-box: fill-box; transform-origin: bottom; animation: sobe .7s ease-out backwards }
+.abre { transform-origin: 0 0; animation: abre .7s ease-out backwards }
+@keyframes sobe { from { transform: scaleY(0) } }
+@keyframes abre { from { transform: scaleX(0) } }
+@media (prefers-reduced-motion: reduce) { .sobe, .abre { animation: none } }
+</style>
+<rect x="1" y="1" width="350" height="220" rx="14" fill="none" stroke="#d1d9e0"/>
+<g transform="translate(20 15)">
+<text class="titulo" x="0" y="18">Language mix</text>
+<text class="apoio" x="0" y="38">8 languages · Share of public code by bytes</text>
+<clipPath id="r"><rect x="0" y="56" width="312" height="8" rx="4"/></clipPath><g clip-path="url(#r)"><g class="abre"><rect x="0.0" y="56" width="183.0" height="8" fill="#1867bc"/><rect x="185.0" y="56" width="86.4" height="8" fill="#00867c"/><rect x="273.4" y="56" width="33.6" height="8" fill="#db722c"/><rect x="309.0" y="56" width="3.0" height="8" fill="#8c959f"/></g></g>
+<circle cx="5" cy="82" r="5" fill="#1867bc"/><text x="18" y="86">TypeScript</text><text class="num" x="312" y="86" text-anchor="end">60%</text>
+<circle cx="5" cy="102" r="5" fill="#00867c"/><text x="18" y="106">Python</text><text class="num" x="312" y="106" text-anchor="end">28%</text>
+<circle cx="5" cy="122" r="5" fill="#db722c"/><text x="18" y="126">HTML</text><text class="num" x="312" y="126" text-anchor="end">11%</text>
+<circle cx="5" cy="142" r="5" fill="#8c959f"/><text x="18" y="146">Other</text><text class="num" x="312" y="146" text-anchor="end">&lt;1%</text><text x="0" y="191" class="apoio">Last project push · 1 Jan 2027</text>
+</g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="352" height="222" viewBox="0 0 352 222" role="img">
+<title>20 contributions in the past year. 12 weeks · 19 contributions · 3 active days. Weekly totals from 11 Oct 2026 to 2 Jan 2027: 0, 0, 0, 0, 0, 0, 0, 0, 1, 5, 0, 13</title>
+<style>
+text { font-family: -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif; font-size: 13px; fill: #f0f6fc }
+.titulo { font-size: 17px; font-weight: 600 }
+.apoio { font-size: 13px; fill: #9198a1 }
+.num { font-variant-numeric: tabular-nums }
+.sobe { transform-box: fill-box; transform-origin: bottom; animation: sobe .7s ease-out backwards }
+.abre { transform-origin: 0 0; animation: abre .7s ease-out backwards }
+@keyframes sobe { from { transform: scaleY(0) } }
+@keyframes abre { from { transform: scaleX(0) } }
+@media (prefers-reduced-motion: reduce) { .sobe, .abre { animation: none } }
+</style>
+<rect x="1" y="1" width="350" height="220" rx="14" fill="none" stroke="#3d444d"/>
+<g transform="translate(20 15)">
+<text class="titulo" x="0" y="18">Contribution activity</text>
+<text class="apoio" x="0" y="38">20 contributions in the past year</text>
+<path d="M0 162.5H312" stroke="#3d444d"/>
+<text x="0" y="62">12 weeks · 19 contributions · 3 active days</text>
+<path class="sobe" style="animation-delay:320ms" fill="#63acff" d="M213.8 162V160.3q0-4 4-4h10q4 0 4 4V162z"/>
+<path class="sobe" style="animation-delay:360ms" fill="#63acff" d="M240.5 162V137.5q0-4 4-4h10q4 0 4 4V162z"/>
+<path class="sobe" style="animation-delay:440ms" fill="#63acff" d="M294.0 162V92.0q0-4 4-4h10q4 0 4 4V162z"/>
+<text class="num" x="294.0" y="82.0" text-anchor="middle">13</text>
+<text class="apoio" x="0" y="181">11 Oct</text>
+<text class="apoio" x="312" y="181" text-anchor="end">2 Jan</text>
+</g>
+</svg>
